@@ -1,0 +1,421 @@
+{
+  "entities": {
+    "InstituteSettings": {
+      "title": "InstituteSettings",
+      "description": "Global configurable institute settings including app name, branding, academic year, and accent color.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "tagline": { "type": "string", "minLength": 0, "maxLength": 140 },
+        "academicYear": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "currency": { "type": "string", "minLength": 2, "maxLength": 10 },
+        "accentColor": { "type": "string", "enum": ["navy", "cobalt", "emerald", "indigo", "amber"] },
+        "defaultLanguage": { "type": "string", "enum": ["si", "en"] },
+        "gradesEnabled": { "type": "array" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "academicYear", "currency", "accentColor", "defaultLanguage", "updatedBy", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user account and role profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "teacher", "student"] },
+        "grade": { "type": "integer" },
+        "language": { "type": "string", "enum": ["si", "en"] },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "accentColor": { "type": "string", "enum": ["navy", "cobalt", "emerald", "indigo", "amber"] },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "teacherSubject": { "type": "string", "maxLength": 100 },
+        "guardianPhone": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "phone", "role", "language", "theme", "status", "createdAt", "updatedAt"]
+    },
+    "RoleMarker": {
+      "title": "RoleMarker",
+      "description": "Trusted role lookup document for admins and teachers.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assignedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "assignedBy", "createdAt"]
+    },
+    "ManagedProfile": {
+      "title": "ManagedProfile",
+      "description": "Institute student or teacher directory record managed by administrators.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "grade": { "type": "integer" },
+        "subject": { "type": "string", "maxLength": 100 },
+        "guardianPhone": { "type": "string", "maxLength": 20 },
+        "linkedUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "phone", "role", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "TuitionClass": {
+      "title": "TuitionClass",
+      "description": "Tuition class schedule, capacity, teacher assignment, and monthly fee.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "grade": { "type": "integer" },
+        "academicYear": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "scheduleDay": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "startTime": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "endTime": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "room": { "type": "string", "maxLength": 50 },
+        "monthlyFee": { "type": "number" },
+        "capacity": { "type": "integer" },
+        "enrolledCount": { "type": "integer" },
+        "description": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "grade", "academicYear", "teacherId", "teacherName", "scheduleDay", "startTime", "endTime", "monthlyFee", "capacity", "enrolledCount", "status", "createdAt", "updatedAt"]
+    },
+    "ClassSecret": {
+      "title": "ClassSecret",
+      "description": "Teacher and Admin restricted registration code for a class.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "registrationCode": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "registrationCode", "teacherId", "updatedAt"]
+    },
+    "ClassCode": {
+      "title": "ClassCode",
+      "description": "Lookup map from unique registration code to class details for student self-enrollment.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "grade": { "type": "integer" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "classId", "classTitle", "subject", "grade", "teacherId", "teacherName", "status", "createdAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student enrollment in a specific class.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "grade": { "type": "integer" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "studentPhone": { "type": "string", "maxLength": 20 },
+        "registrationCodeUsed": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["active", "dropped"] },
+        "enrolledAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "classTitle", "subject", "grade", "teacherId", "studentId", "studentName", "status", "enrolledAt"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Expiring QR attendance session for a class.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "classTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "qrToken": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "expiresAtMs": { "type": "integer" },
+        "status": { "type": "string", "enum": ["open", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "classTitle", "teacherId", "date", "qrToken", "expiresAtMs", "status", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Student attendance entry via manual marking or QR scan.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "classTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "sessionId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["present", "absent", "late"] },
+        "method": { "type": "string", "enum": ["manual", "qr"] },
+        "verified": { "type": "boolean" },
+        "markedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "markedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "classTitle", "date", "studentId", "studentName", "teacherId", "status", "method", "verified", "markedBy", "markedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Class or institute examination definition.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "classTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "grade": { "type": "integer" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "examDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "maxMarks": { "type": "number" },
+        "subjects": { "type": "array" },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "published"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "classId", "classTitle", "subject", "grade", "teacherId", "examDate", "maxMarks", "subjects", "status", "createdAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Student marks, percentage, and ranking for an exam.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "examTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "subjectScores": { "type": "array" },
+        "totalMarks": { "type": "number" },
+        "maxTotalMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "rank": { "type": "integer" },
+        "remarks": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examTitle", "classId", "teacherId", "studentId", "studentName", "subjectScores", "totalMarks", "maxTotalMarks", "percentage", "rank", "updatedAt"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Class assignment created by teacher or admin.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "classTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "dueDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "maxScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "classTitle", "teacherId", "title", "dueDate", "maxScore", "status", "createdAt"]
+    },
+    "AssignmentSubmission": {
+      "title": "AssignmentSubmission",
+      "description": "Student assignment submission and teacher grading.",
+      "type": "object",
+      "properties": {
+        "assignmentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "responseText": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "score": { "type": "number" },
+        "feedback": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["submitted", "graded"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assignmentId", "classId", "teacherId", "studentId", "studentName", "responseText", "status", "submittedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Offline cash or bank transfer payment ledger record.",
+      "type": "object",
+      "properties": {
+        "receiptNo": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "classTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "billingMonth": { "type": "string", "minLength": 7, "maxLength": 7 },
+        "amount": { "type": "number" },
+        "expectedFee": { "type": "number" },
+        "method": { "type": "string", "enum": ["cash", "bank_transfer"] },
+        "bankReference": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["paid", "partial", "pending"] },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "paidAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["receiptNo", "studentId", "studentName", "classId", "classTitle", "billingMonth", "amount", "expectedFee", "method", "status", "recordedBy", "paidAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Institute or class announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "targetRole": { "type": "string", "enum": ["all", "teachers", "students", "class"] },
+        "classId": { "type": "string", "maxLength": 128 },
+        "classTitle": { "type": "string", "maxLength": 120 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "priority": { "type": "string", "enum": ["normal", "urgent"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "targetRole", "authorId", "authorName", "priority", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Targeted notification item for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "category": { "type": "string", "enum": ["announcement", "class", "exam", "assignment", "attendance", "payment"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "read", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Recent institute audit/activity log entry.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "actorRole": { "type": "string", "enum": ["admin", "teacher", "student"] },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorName", "actorRole", "action", "category", "createdAt"]
+    },
+    "PasswordRecoveryRequest": {
+      "title": "PasswordRecoveryRequest",
+      "description": "Phone-based password recovery request logged for admin assistance.",
+      "type": "object",
+      "properties": {
+        "phone": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "note": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["pending", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["phone", "fullName", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/InstituteSettings" },
+      "description": "Institute configuration documents (e.g. institute)."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Authenticated user account and role profile."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/RoleMarker" },
+      "description": "Trusted admin UID registry."
+    },
+    "/teachers/{uid}": {
+      "schema": { "$ref": "#/entities/RoleMarker" },
+      "description": "Trusted teacher UID registry."
+    },
+    "/managed_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/ManagedProfile" },
+      "description": "Admin-managed student and teacher directory records."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/TuitionClass" },
+      "description": "Tuition classes and timetables."
+    },
+    "/class_secrets/{classId}": {
+      "schema": { "$ref": "#/entities/ClassSecret" },
+      "description": "Teacher and Admin restricted registration code per class."
+    },
+    "/class_codes/{code}": {
+      "schema": { "$ref": "#/entities/ClassCode" },
+      "description": "Registration code lookup for student class joining."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Student-to-class enrollments."
+    },
+    "/attendance_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AttendanceSession" },
+      "description": "QR attendance sessions."
+    },
+    "/attendance_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Individual student attendance entries."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Examination definitions."
+    },
+    "/exam_results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Examination marks, totals, percentages, and rankings."
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/Assignment" },
+      "description": "Class assignments."
+    },
+    "/assignment_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/AssignmentSubmission" },
+      "description": "Student assignment submissions and grades."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Offline cash and bank transfer payment records."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Institute and class announcements."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notification feed items."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "System audit and recent activities."
+    },
+    "/password_recovery_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/PasswordRecoveryRequest" },
+      "description": "Password recovery support requests."
+    }
+  }
+}

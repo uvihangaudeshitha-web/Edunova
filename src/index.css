@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --edunova-navy: #0b1f3a;
+    --edunova-navy-deep: #071428;
+    --edunova-canvas: #f5f7fb;
+    --edunova-surface: rgba(255, 255, 255, 0.78);
+    --edunova-surface-solid: #ffffff;
+    --edunova-border: rgba(11, 31, 58, 0.1);
+    --edunova-accent: #1d4ed8;
+    --edunova-accent-hover: #1e40af;
+    --edunova-accent-soft: rgba(29, 78, 216, 0.1);
+    --edunova-accent-fg: #ffffff;
+  }
+
+  .dark {
+    --edunova-canvas: #06101f;
+    --edunova-surface: rgba(13, 29, 53, 0.74);
+    --edunova-surface-solid: #0d1d35;
+    --edunova-border: rgba(255, 255, 255, 0.11);
+  }
+
+  [data-accent="navy"] {
+    --edunova-accent: #1e3a8a;
+    --edunova-accent-hover: #172554;
+    --edunova-accent-soft: rgba(30, 58, 138, 0.12);
+  }
+
+  [data-accent="cobalt"] {
+    --edunova-accent: #0284c7;
+    --edunova-accent-hover: #0369a1;
+    --edunova-accent-soft: rgba(2, 132, 199, 0.12);
+  }
+
+  [data-accent="emerald"] {
+    --edunova-accent: #059669;
+    --edunova-accent-hover: #047857;
+    --edunova-accent-soft: rgba(5, 150, 105, 0.12);
+  }
+
+  [data-accent="indigo"] {
+    --edunova-accent: #4338ca;
+    --edunova-accent-hover: #3730a3;
+    --edunova-accent-soft: rgba(67, 56, 202, 0.12);
+  }
+
+  [data-accent="amber"] {
+    --edunova-accent: #b45309;
+    --edunova-accent-hover: #92400e;
+    --edunova-accent-soft: rgba(180, 83, 9, 0.12);
+  }
+
+  html {
+    font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, -apple-system, sans-serif;
+    background-color: var(--edunova-canvas);
+  }
+
+  body {
+    background-color: var(--edunova-canvas);
+    overflow-x: hidden;
+  }
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", "Noto Sans Sinhala", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: var(--edunova-surface);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--edunova-border);
+}
+
+.glass-dock {
+  background: rgba(11, 31, 58, 0.88);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.dark .glass-dock {
+  background: rgba(8, 20, 40, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.accent-btn {
+  background-color: var(--edunova-accent);
+  color: var(--edunova-accent-fg);
+}
+
+.accent-btn:hover {
+  background-color: var(--edunova-accent-hover);
+}
+
+.accent-text {
+  color: var(--edunova-accent);
+}
+
+.dark .accent-text {
+  color: #60a5fa;
+}
+
+.accent-soft-bg {
+  background-color: var(--edunova-accent-soft);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "EDUNOVA",
+  "description": "EDUNOVA is a next-generation tuition institute and education management platform with role-based portals, QR attendance, exam analytics, financial ledger, AI education assistant, and full Sinhala & English support.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
